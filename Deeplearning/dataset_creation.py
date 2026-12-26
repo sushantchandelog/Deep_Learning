@@ -25,6 +25,25 @@ dogs_path = pathlib.Path(folder_path) / "Dogs"
 cats_path = pathlib.Path(folder_path) / "Cats"
 dogs_path , cats_path
 
+"""`obj = [("Dogs" , "dog"), ("Cats" , "cat")]`
+
+
+`for folder_name , prefix in obj:`
+
+
+  `folder = pathlib.Path(folder_path) / folder_name`
+  
+  `for i , file_name in enumerate(sorted(folder.iterdir())):`
+  
+    if file_name.is_file():
+  
+      new_name = f"{prefix}_{i:03d}{file_name.suffix}"
+  
+      file_name.rename(new_name)
+  
+      print(new_name)`
+"""
+
 # changing the File names
 for i , file_name in enumerate(sorted(dogs_path.iterdir())):
   if file_name.is_file():
